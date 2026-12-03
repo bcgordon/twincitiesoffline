@@ -91,8 +91,8 @@ const signup = str(s.signup_action).trim()
 
 const description = str(page.intro).trim().replace(/\[|\]|\(.*?\)|\*/g, "");
 
-// Coming soon: blur the page and put the sign over it. Team members who
-// enter the password see the real page (functions/_middleware.js).
+// Coming soon: blur the page and put the sign over it. Nobody gets past it
+// until coming_soon is switched off (Pages CMS → Settings and links).
 const soon = s.coming_soon === true || /^(on|yes|true)$/i.test(str(s.coming_soon));
 const comingSoon = soon
   ? `<div id="coming-soon" class="soon-cover">
@@ -100,15 +100,6 @@ const comingSoon = soon
     <p class="eyebrow">Minneapolis · Saint Paul</p>
     <p id="sign-title" class="sign-title">Twin Cities Offline</p>
     <div class="sign-text">${titled(page.coming_soon_heading, page.coming_soon_body, 2)}</div>
-    <form class="team" action="/__team" method="post">
-      <label for="team-password">On the team? Enter the password</label>
-      <div class="team-row">
-        <input id="team-password" name="password" type="password" autocomplete="current-password" required>
-        <button type="submit">Let me in</button>
-      </div>
-      <p id="team-wrong" class="team-wrong" hidden>That's not it. Try again.</p>
-      <p id="team-unset" class="team-wrong" hidden>The team password isn't set up on the site yet. (Cloudflare: add the SITE_PASSWORD secret, then redeploy.)</p>
-    </form>
   </div>
 </div>`
   : "";
