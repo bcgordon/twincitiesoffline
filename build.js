@@ -68,6 +68,20 @@ function events() {
     .join("\n");
 }
 
+// Places to go offline: names, linked when they have an address.
+function spots() {
+  let list = [];
+  try { list = json("spots.json"); } catch (e) { return ""; }
+  const items = list
+    .filter((sp) => str(sp.name).trim())
+    .map((sp) => {
+      const name = escape(str(sp.name).trim()), url = str(sp.url).trim();
+      return /^https?:\/\//.test(url) ? `<li><a href="${escape(url)}">${name}</a></li>` : `<li>${name}</li>`;
+    });
+  if (!items.length) return "";
+  return `<div class="spots"><h3>${inline(str(page.spots_heading || "Offline-friendly spots"))}</h3><ul>${items.join("")}</ul></div>`;
+}
+
 // A heading plus paragraphs, for the boxes that have both.
 const titled = (heading, body, level) =>
   (str(heading).trim() ? `<h${level}>${inline(str(heading))}</h${level}>\n` : "") + markdown(str(body));
@@ -117,6 +131,7 @@ const values = {
   steps: steps(),
   calendar_note: str(s.calendar_note).trim() ? `<span class="calendar-note">${inline(str(s.calendar_note))}</span>` : "",
   events: events(),
+  spots: spots(),
   events_heading: inline(str(page.events_heading || "Coming up")),
   events_empty: events().trim() ? "" : `<p class="events-soon">${inline(str(page.events_empty || "Coming soon"))}</p>`,
   calendar_links: calendarLinks.length ? `<p class="calendar-links">${calendarLinks.join(" · ")}</p>` : "",

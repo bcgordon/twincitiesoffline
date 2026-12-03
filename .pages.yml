@@ -41,6 +41,10 @@ content:
         label: Events · shown when there are no events
         description: Shows under the heading while the Events list is empty.
         type: string
+      - name: spots_heading
+        label: Spots · heading
+        description: The small heading over the list of offline-friendly spots.
+        type: string
       - name: note
         label: A note from us
         description: The typed letter. Leave a blank line between paragraphs.
@@ -79,6 +83,21 @@ content:
       - name: tag
         label: Tag
         description: The little box on the right, e.g. Cohort, Open to all. Can be empty.
+        type: string
+
+  - name: spots
+    label: Offline-friendly spots
+    type: file
+    path: content/spots.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: url
+        label: Website
+        description: "Optional. Starts with https://. Empty shows the name without a link."
         type: string
 
   - name: steps
