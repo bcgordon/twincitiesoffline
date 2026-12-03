@@ -91,8 +91,8 @@ const signup = str(s.signup_action).trim()
 
 const description = str(page.intro).trim().replace(/\[|\]|\(.*?\)|\*/g, "");
 
-// Coming soon: blur the page and put the sign over it. Team members who
-// enter the password see the real page (functions/_middleware.js).
+// Coming soon: blur the page and put the sign over it. Nobody gets past it
+// until coming_soon is switched off (Pages CMS → Settings and links).
 const soon = s.coming_soon === true || /^(on|yes|true)$/i.test(str(s.coming_soon));
 const comingSoon = soon
   ? `<div id="coming-soon" class="soon-cover">
@@ -100,20 +100,10 @@ const comingSoon = soon
     <p class="eyebrow">Minneapolis · Saint Paul</p>
     <p id="sign-title" class="sign-title">Twin Cities Offline</p>
     <div class="sign-text">${titled(page.coming_soon_heading, page.coming_soon_body, 2)}</div>
-    <form class="team" action="/__team" method="post">
-      <label for="team-password">On the team? Enter the password</label>
-      <div class="team-row">
-        <input id="team-password" name="password" type="password" autocomplete="current-password" required>
-        <button type="submit">Let me in</button>
-      </div>
-      <p id="team-wrong" class="team-wrong" hidden>That's not it. Try again.</p>
-      <p id="team-unset" class="team-wrong" hidden>The team password isn't set up on the site yet. (Cloudflare: add the SITE_PASSWORD secret, then redeploy.)</p>
-    </form>
   </div>
 </div>`
   : "";
 
-const signal = str(s.signal_link).trim();
 const values = {
   robots: soon ? `<meta name="robots" content="noindex">` : "",
   body_class: soon ? ` class="is-soon"` : "",
@@ -122,21 +112,17 @@ const values = {
   description: escape(description),
   eyebrow: inline(str(s.eyebrow)),
   intro: markdown(str(page.intro)),
-  signal_pill: signal ? `<a class="pill" href="${link(signal)}">Join the Signal group</a>` : "",
   cohort: titled(page.cohort_heading, page.cohort_body, 2),
   cohort_button: str(s.cohort_link).trim() ? `<a class="pill" href="${link(s.cohort_link)}">Save me a spot</a>` : "",
   steps: steps(),
   calendar_note: str(s.calendar_note).trim() ? `<span class="calendar-note">${inline(str(s.calendar_note))}</span>` : "",
   events: events(),
+  events_heading: inline(str(page.events_heading || "Coming up")),
+  events_empty: events().trim() ? "" : `<p class="events-soon">${inline(str(page.events_empty || "Coming soon"))}</p>`,
   calendar_links: calendarLinks.length ? `<p class="calendar-links">${calendarLinks.join(" · ")}</p>` : "",
   bulletin: titled(page.bulletin_heading, "", 3),
   signup,
-  group_chat: markdown(str(page.group_chat)),
-  signal_button: signal
-    ? `<a class="pill pill-ink" href="${link(signal)}">Join on Signal</a>`
-    : `<p class="soon">Link coming soon.</p>`,
   note: markdown(str(page.note)),
-  why: markdown(str(page.why)),
   contact: str(s.contact_email).trim() ? ` · <a href="mailto:${link(s.contact_email)}">${escape(str(s.contact_email).trim())}</a>` : "",
 };
 

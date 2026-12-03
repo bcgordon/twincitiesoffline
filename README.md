@@ -8,10 +8,10 @@ It's one plain page with no tracking, no third-party scripts and no framework. T
 
 **The easy way: Pages CMS.** Go to [app.pagescms.org](https://app.pagescms.org), sign in with GitHub, and open `twincitiesoffline`. The sidebar has four screens:
 
-- **Page text**: the intro line, the next cohort box, the note, "Why we're doing this", and the coming-soon sign
+- **Page text**: the intro line, the next cohort box, the newsletter heading, the events heading and its "coming soon" line, the note, and the coming-soon sign
 - **Events**: the calendar, one row per event, with add, remove and drag-to-reorder
 - **How the month works**: the four steps
-- **Settings and links**: the coming-soon switch, the Signal link, the email signup address, the calendar PDF upload, and the contact email
+- **Settings and links**: the coming-soon switch, the signup link, the email signup address, the calendar PDF upload, and the contact email
 
 Click **Save** and Cloudflare publishes the change in about a minute.
 
@@ -28,20 +28,9 @@ Empty boxes are fine. The site leaves that piece out or shows "coming soon".
 
 **Without the CMS:** the same words live in `content/` as four small files (`page.json`, `events.json`, `steps.json`, `settings.json`). They can be edited on GitHub with the pencil button, but the CMS is friendlier. `.pages.yml` describes the CMS screens.
 
-## Coming soon and the team password
+## Coming soon
 
-While **Coming soon** is switched on (Pages CMS → Settings and links), visitors see the page blurred, with a "Coming soon" sign taped over it, and search engines are asked not to list it. On launch day, switch it off.
-
-The team gets past the sign by typing the password into the box on it. The site then remembers them for 30 days on that browser.
-
-The password is **not** stored in this repo, where anyone who can see the code could read it. It's kept in Cloudflare:
-
-- **Cloudflare dashboard → Workers & Pages → twincitiesoffline → Settings → Variables and Secrets → Add.**
-- Type: **Secret**. Name: `SITE_PASSWORD`. Value: the team password.
-- Add it for **Production** and for **Preview**, then redeploy (Deployments → ⋯ → Retry deployment).
-- To change the password, edit that secret and redeploy. Everyone then has to enter the new one.
-
-The check runs in `functions/_middleware.js`. The sign is a gate, not a safe: the page's text is still in the page source behind it. That's fine for a site that's about to be public, but don't put anything private on the page.
+While **Coming soon** is switched on (Pages CMS → Settings and links), every visitor sees the page blurred, with a "Coming soon" sign over it (words and signup link in **Page text → Coming soon sign**), and search engines are asked not to list it. There is no password: nobody gets past the sign. On launch day, switch it off and the full site shows.
 
 ## Colors and type
 
@@ -91,5 +80,4 @@ That writes the finished site to `dist/`. Open `dist/index.html` through a local
 - `template.html`: the page layout, with `{{slots}}` that `build.js` fills
 - `site/`: styles, fonts, icon; copied as-is into the finished site
 - `build.js`: puts it together. It needs nothing but Node.
-- `functions/_middleware.js`: the team password check (Cloudflare Pages Functions)
 - `FONTS.md`: font licenses
