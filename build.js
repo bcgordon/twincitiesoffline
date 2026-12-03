@@ -75,8 +75,9 @@ function spots() {
   const items = list
     .filter((sp) => str(sp.name).trim())
     .map((sp) => {
-      const name = escape(str(sp.name).trim()), url = str(sp.url).trim();
-      return /^https?:\/\//.test(url) ? `<li><a href="${escape(url)}">${name}</a></li>` : `<li>${name}</li>`;
+      const name = escape(str(sp.name).trim()), url = str(sp.url).trim(), about = str(sp.about).trim();
+      const title = /^https?:\/\//.test(url) ? `<a href="${escape(url)}">${name}</a>` : name;
+      return `<li><span class="spot-name">${title}</span>${about ? `<span class="spot-about">${inline(about)}</span>` : ""}</li>`;
     });
   if (!items.length) return "";
   return `<div class="spots"><h3>${inline(str(page.spots_heading || "Offline-friendly spots"))}</h3><ul>${items.join("")}</ul></div>`;
@@ -118,7 +119,11 @@ const comingSoon = soon
 </div>`
   : "";
 
+// A short fingerprint of the stylesheet, so browsers fetch the new one after a change.
+const cssVersion = require("crypto").createHash("sha1").update(read("site/styles.css")).digest("hex").slice(0, 8);
+
 const values = {
+  css_version: cssVersion,
   robots: soon ? `<meta name="robots" content="noindex">` : "",
   body_class: soon ? ` class="is-soon"` : "",
   main_attrs: soon ? ` inert aria-hidden="true"` : "",
