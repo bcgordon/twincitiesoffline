@@ -34,16 +34,19 @@ While **Coming soon** is switched on (Pages CMS → Settings and links), every v
 
 ## Colors and type
 
-Colors are typewriter, ink and paper. They're listed at the top of `site/styles.css`:
+The site uses Hearth's light mint look. The colors are set in the "Mint look" block at the end of `site/styles.css`:
 
 | Name | Hex | Used for |
 |---|---|---|
-| Bond paper | `#F2EDE3` | the page |
-| Fresh sheet | `#FBF8F1` | cards, the typed note |
-| Ribbon black | `#1C1A17` | text, rules, buttons |
-| Ribbon red | `#A12E1D` | one accent per section, on paper only |
-| Pen ink | `#23395D` | links, second accent |
-| Graphite | `#57534B` | small print |
+| Pale mint | `#E7F1EB` | the page |
+| Mint | `#B2DACB` | the Next Month Offline Cohort box; the buttons (with a lighter top) |
+| Cream | `#F6EFE2` | the newsletter card and the letter |
+| Green | `#45785F` | the left edge of cards, the lines under headings |
+| Deep blue | `#253E8B` | step numbers, "Coming soon", links |
+| Ink | `#1C1E1B` | text, button outlines |
+| Green-gray | `#56645A` | small print and labels |
+
+Buttons follow Hearth's style: a mint fill, a black outline and a drop shadow that presses down when tapped.
 
 Type is American Typewriter throughout. Apple devices have it built in; everyone else sees Special Elite, a free typewriter face stored in the repo (see `FONTS.md`).
 
