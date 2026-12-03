@@ -5,7 +5,7 @@
 media:
   input: site/files
   output: /files
-  categories: [document]
+  categories: [document, image]
   rename: safe
 
 settings:
@@ -99,6 +99,12 @@ content:
         label: Website
         description: "Optional. Starts with https://. Empty shows the name without a link."
         type: string
+      - name: logo
+        label: Logo
+        description: A small square logo works best. Shown in a 56px tile beside the name.
+        type: image
+        options:
+          path: site/files/logos
       - name: about
         label: About
         description: One short line about the place, shown under its name.

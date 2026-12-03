@@ -3,7 +3,7 @@
 The site for Twin Cities Offline, a Month Offline cohort (offline.community, phones from dumb.co). It is not an Own Your Media project: don't use OYM branding or the OYM Brand Kit here.
 
 - **Look:** it must look made by a person, not AI. That means no gradient washes, no stock templates and no over-polish. Small tilts and imperfections are welcome. Colors are typewriter, ink and paper (see the top of `site/styles.css`). The design source is "A1" on the Twin Cities Offline design canvas.
-- **No images** for now (BC's call, Nov 17 2026). The typed note is set in type, not a scan.
+- **Images:** none, except the small logos of the offline-friendly spots (BC's call, Dec 3 2026; pulled from each place's own site, stored in `site/files/logos/`). The typed note is set in type, not a scan.
 - **Words:** BC writes the copy. `[Brackets]` mark text still to come. Fix typos only, unless asked.
 - **How it's built:** text lives in `content/*.json`, edited through Pages CMS (`.pages.yml`), so keep those files and `.pages.yml` in step when adding a section; `template.html` holds the layout; `node build.js` writes `dist/`; Cloudflare Pages runs that on every push to `main`. Keep it dependency-free, and keep it free of trackers and third-party requests.
 - **Coming soon:** `coming_soon` in `content/settings.json` blurs the page behind a sign for everyone. There is no team password any more (removed Dec 3, 2026, BC's call); the full page shows once `coming_soon` is off.

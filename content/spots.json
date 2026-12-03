@@ -2,21 +2,25 @@
   {
     "name": "Present Company",
     "url": "https://presentcompanyanalog.com/",
+    "logo": "/files/logos/present-company.png",
     "about": "An analog lifestyle shop in St. Paul that hosts phone-free experiences, and home to our Wednesday meetups."
   },
   {
     "name": "Twin Cities Maker",
     "url": "https://tcmaker.org/",
+    "logo": "/files/logos/twin-cities-maker.png",
     "about": "A volunteer-run community workshop where artists, engineers and makers can learn to build nearly anything."
   },
   {
     "name": "Minnesota Knitters' Guild",
     "url": "https://knitters.org/",
+    "logo": "/files/logos/minnesota-knitters-guild.png",
     "about": "Knitting classes, knitting groups and fellowship, with members across the Midwest."
   },
   {
     "name": "Moona Moono",
     "url": "https://www.moonamoono.com/",
+    "logo": "/files/logos/moona-moono.webp",
     "about": "A coffee shop and gift store in Uptown Minneapolis celebrating Asian American culture, with regular events."
   }
 ]

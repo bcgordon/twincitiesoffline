@@ -77,7 +77,10 @@ function spots() {
     .map((sp) => {
       const name = escape(str(sp.name).trim()), url = str(sp.url).trim(), about = str(sp.about).trim();
       const title = /^https?:\/\//.test(url) ? `<a href="${escape(url)}">${name}</a>` : name;
-      return `<li><span class="spot-name">${title}</span>${about ? `<span class="spot-about">${inline(about)}</span>` : ""}</li>`;
+      const logo = str(sp.logo).trim();
+      const hasLogo = /^\/files\/[\w./-]+$/.test(logo) && !logo.includes("..") && fs.existsSync(path.join(root, "site", logo));
+      const img = hasLogo ? `<img class="spot-logo" src="${escape(logo)}" alt="" width="56" height="56" loading="lazy">` : `<span class="spot-logo spot-logo-empty" aria-hidden="true"></span>`;
+      return `<li>${img}<div class="spot-text"><span class="spot-name">${title}</span>${about ? `<span class="spot-about">${inline(about)}</span>` : ""}</div></li>`;
     });
   if (!items.length) return "";
   return `<div class="spots"><h3>${inline(str(page.spots_heading || "Offline-friendly spots"))}</h3><ul>${items.join("")}</ul></div>`;

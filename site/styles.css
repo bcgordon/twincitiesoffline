@@ -159,7 +159,10 @@ h2 { font-size: 40px; letter-spacing: 0; line-height: 1.05; }
 .spots { margin-top: 30px; }
 .spots h3 { font-size: 24px; margin: 0 0 4px; }
 .spots ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
-.spots li { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.spots li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.spot-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.spot-logo { flex: none; width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px; }
+.spot-logo-empty { background: var(--fresh-sheet); }
 .spot-name { font-size: 21px; font-weight: 700; line-height: 1.25; }
 .spot-name a { color: var(--ribbon-black); text-decoration-color: var(--ribbon-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .spot-name a:hover { color: var(--ribbon-red); }
