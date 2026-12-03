@@ -10,7 +10,7 @@ It's one plain page with no tracking, no third-party scripts and no framework. T
 
 - **Page text**: the intro line, the next cohort box, the newsletter heading, the events heading and its "coming soon" line, the note, and the coming-soon sign
 - **Events**: the calendar, one row per event, with add, remove and drag-to-reorder
-- **How the month works**: the four steps
+- **How the “Month Offline” works**: the four steps
 - **Settings and links**: the coming-soon switch, the signup link, the email signup address, the calendar PDF upload, and the contact email
 
 Click **Save** and Cloudflare publishes the change in about a minute.
