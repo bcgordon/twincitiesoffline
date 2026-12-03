@@ -102,7 +102,7 @@ content:
     fields:
       - name: coming_soon
         label: Coming soon
-        description: On = visitors see the blurred page and the sign; the team gets in with the password. Turn off on launch day.
+        description: On = everyone sees the blurred page with the coming-soon sign. Turn off on launch day to show the full site.
         type: boolean
       - name: eyebrow
         label: Small line above the title
