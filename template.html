@@ -22,7 +22,6 @@
     <nav class="pills" aria-label="On this page">
       <a class="pill pill-solid" href="#cohort">Join the next month</a>
       <a class="pill" href="#calendar">See what's on</a>
-      {{signal_pill}}
     </nav>
   </header>
 
@@ -44,9 +43,10 @@
   <div class="split">
     <section id="calendar" class="calendar">
       <div class="ruled calendar-head">
-        <h2>Coming up</h2>
+        <h2>{{events_heading}}</h2>
         {{calendar_note}}
       </div>
+      {{events_empty}}
       <ul class="events">
         {{events}}
       </ul>
@@ -59,11 +59,6 @@
         {{bulletin}}
         {{signup}}
       </div>
-      <div class="card">
-        <p class="eyebrow eyebrow-ink">The group chat</p>
-        <div class="card-body">{{group_chat}}</div>
-        {{signal_button}}
-      </div>
     </aside>
   </div>
 
@@ -71,13 +66,6 @@
     <h2>A note from us</h2>
     <div class="sheet typed">
       {{note}}
-    </div>
-  </section>
-
-  <section class="why">
-    <h2>Why we're doing this</h2>
-    <div class="why-text">
-      {{why}}
     </div>
   </section>
 

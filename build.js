@@ -104,7 +104,6 @@ const comingSoon = soon
 </div>`
   : "";
 
-const signal = str(s.signal_link).trim();
 const values = {
   robots: soon ? `<meta name="robots" content="noindex">` : "",
   body_class: soon ? ` class="is-soon"` : "",
@@ -113,21 +112,17 @@ const values = {
   description: escape(description),
   eyebrow: inline(str(s.eyebrow)),
   intro: markdown(str(page.intro)),
-  signal_pill: signal ? `<a class="pill" href="${link(signal)}">Join the Signal group</a>` : "",
   cohort: titled(page.cohort_heading, page.cohort_body, 2),
   cohort_button: str(s.cohort_link).trim() ? `<a class="pill" href="${link(s.cohort_link)}">Save me a spot</a>` : "",
   steps: steps(),
   calendar_note: str(s.calendar_note).trim() ? `<span class="calendar-note">${inline(str(s.calendar_note))}</span>` : "",
   events: events(),
+  events_heading: inline(str(page.events_heading || "Coming up")),
+  events_empty: events().trim() ? "" : `<p class="events-soon">${inline(str(page.events_empty || "Coming soon"))}</p>`,
   calendar_links: calendarLinks.length ? `<p class="calendar-links">${calendarLinks.join(" · ")}</p>` : "",
   bulletin: titled(page.bulletin_heading, "", 3),
   signup,
-  group_chat: markdown(str(page.group_chat)),
-  signal_button: signal
-    ? `<a class="pill pill-ink" href="${link(signal)}">Join on Signal</a>`
-    : `<p class="soon">Link coming soon.</p>`,
   note: markdown(str(page.note)),
-  why: markdown(str(page.why)),
   contact: str(s.contact_email).trim() ? ` · <a href="mailto:${link(s.contact_email)}">${escape(str(s.contact_email).trim())}</a>` : "",
 };
 

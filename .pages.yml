@@ -33,16 +33,17 @@ content:
       - name: bulletin_heading
         label: Email signup · heading
         type: string
-      - name: group_chat
-        label: Signal group · words
-        type: text
+      - name: events_heading
+        label: Events · heading
+        description: The heading over the events list.
+        type: string
+      - name: events_empty
+        label: Events · shown when there are no events
+        description: Shows under the heading while the Events list is empty.
+        type: string
       - name: note
         label: A note from us
         description: The typed letter. Leave a blank line between paragraphs.
-        type: text
-      - name: why
-        label: Why we're doing this
-        description: Leave a blank line between paragraphs.
         type: text
       - name: coming_soon_heading
         label: Coming soon sign · heading
@@ -106,9 +107,6 @@ content:
         type: boolean
       - name: eyebrow
         label: Small line above the title
-        type: string
-      - name: signal_link
-        label: Signal group invite link
         type: string
       - name: signup_action
         label: Email signup form address
