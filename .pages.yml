@@ -99,6 +99,10 @@ content:
         label: Website
         description: "Optional. Starts with https://. Empty shows the name without a link."
         type: string
+      - name: about
+        label: About
+        description: One short line about the place, shown under its name.
+        type: text
 
   - name: steps
     label: How the “Month Offline” works

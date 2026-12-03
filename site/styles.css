@@ -156,12 +156,14 @@ h2 { font-size: 40px; letter-spacing: 0; line-height: 1.05; }
   padding: 5px 9px;
 }
 .calendar-links { margin-top: 20px; font-size: 18px; }
-.spots { margin-top: 28px; }
-.spots h3 { font-size: 24px; margin-bottom: 8px; }
-.spots ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 12px; }
-.spots li { border: 1.5px solid var(--ribbon-black); border-radius: 6px; padding: 6px 12px; font-size: 18px; background: var(--fresh-sheet); }
-.spots a { color: var(--ribbon-black); text-decoration-color: var(--ribbon-red); }
-.spots a:hover { color: var(--ribbon-red); }
+.spots { margin-top: 30px; }
+.spots h3 { font-size: 24px; margin: 0 0 4px; }
+.spots ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+.spots li { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.spot-name { font-size: 21px; font-weight: 700; line-height: 1.25; }
+.spot-name a { color: var(--ribbon-black); text-decoration-color: var(--ribbon-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.spot-name a:hover { color: var(--ribbon-red); }
+.spot-about { font-size: 17px; line-height: 1.45; color: var(--graphite); }
 .events-soon { font-family: var(--typed); font-size: 26px; color: var(--ribbon-red); padding: 22px 0 6px; transform: rotate(-1deg); transform-origin: left; }
 
 .side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
