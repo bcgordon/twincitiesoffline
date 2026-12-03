@@ -82,7 +82,7 @@ content:
         type: string
 
   - name: steps
-    label: How the month works
+    label: How the “Month Offline” works
     type: file
     path: content/steps.json
     format: json
