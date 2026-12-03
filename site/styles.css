@@ -159,7 +159,10 @@ h2 { font-size: 40px; letter-spacing: 0; line-height: 1.05; }
 .spots { margin-top: 30px; }
 .spots h3 { font-size: 24px; margin: 0 0 4px; }
 .spots ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
-.spots li { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.spots li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.spot-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.spot-logo { flex: none; width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px; }
+.spot-logo-empty { background: var(--fresh-sheet); }
 .spot-name { font-size: 21px; font-weight: 700; line-height: 1.25; }
 .spot-name a { color: var(--ribbon-black); text-decoration-color: var(--ribbon-red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .spot-name a:hover { color: var(--ribbon-red); }
@@ -290,3 +293,56 @@ h2 { font-size: 40px; letter-spacing: 0; line-height: 1.05; }
 @media (max-width: 600px) {
   .sign { padding: 40px 24px 28px; transform: rotate(-0.8deg); }
 }
+
+/* ---- Mint look (from Hearth): pale mint page, mint panel, cream cards with a green edge, deep blue numbers, chunky outlined buttons ---- */
+:root {
+  --bond-paper: #E7F1EB;   /* pale mint page */
+  --ribbon-black: #1C1E1B; /* ink */
+  --ribbon-red: #253E8B;   /* deep blue accent */
+  --pen-ink: #253E8B;
+  --graphite: #56645A;     /* green-gray small print */
+  --rule: #B9CFC2;
+  --fresh-sheet: #F6EFE2;  /* cream card */
+  --sheet-edge: #D9D0BE;
+  --mint: #B2DACB;         /* mint panel */
+  --green: #45785F;        /* card edge, bars */
+}
+body { background: var(--bond-paper); }
+.ribbon { background: linear-gradient(var(--green) 0 5px, var(--mint) 5px 11px); }
+.eyebrow { color: var(--graphite); letter-spacing: 0.16em; }
+a { color: var(--ribbon-red); }
+a:hover { color: var(--green); }
+.top h1 { color: var(--ribbon-black); }
+
+/* the chunky Hearth button */
+.cohort .pill, .signup button {
+  background: linear-gradient(#C6EFE2, #9FCBBB); color: var(--ribbon-black);
+  border: 3px solid var(--ribbon-black); border-radius: 16px;
+  box-shadow: 0 6px 0 var(--ribbon-black); font-weight: 700; letter-spacing: 0.06em;
+  transition: transform .08s, box-shadow .08s;
+}
+.cohort .pill:hover, .signup button:hover { background: linear-gradient(#D3F5EA, #AED6C7); color: var(--ribbon-black); border-color: var(--ribbon-black); }
+.cohort .pill:active, .signup button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--ribbon-black); }
+.signup button { padding: 14px; margin-bottom: 6px; }
+
+/* next cohort: the mint panel */
+.cohort { background: var(--mint); color: var(--ribbon-black); border-radius: 14px; }
+.cohort h2 { color: var(--ribbon-black); }
+.cohort a { color: var(--ribbon-red); }
+.eyebrow-light { color: #3E5A4C; }
+
+/* cream cards with the green left edge */
+.card, .sheet { background: var(--fresh-sheet); border: 1px solid var(--sheet-edge); border-left: 4px solid var(--green); border-radius: 12px; box-shadow: none; }
+.sheet { transform: none; }
+.card .eyebrow { color: var(--graphite); }
+.signup input { background: #fff; border-color: var(--green); }
+
+/* numbers and "coming soon" in Hearth's deep blue */
+.steps li::before { color: var(--ribbon-red); font-weight: 700; }
+.events-soon { color: var(--ribbon-red); font-weight: 700; transform: none; }
+.ruled { border-bottom-color: var(--green); }
+.spots li { border-top: 1px dashed var(--rule); }
+.spot-name a { color: var(--ribbon-black); text-decoration-color: var(--green); }
+.spot-name a:hover { color: var(--ribbon-red); }
+.event-tag { color: var(--green); border-color: var(--green); }
+.foot { border-top-color: var(--rule); }
