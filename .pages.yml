@@ -47,7 +47,7 @@ content:
         type: string
       - name: note
         label: A note from us
-        description: The typed letter. Leave a blank line between paragraphs.
+        description: The typed letter. Leave a blank line between paragraphs. The last paragraph shows as a small sign-off line under the names.
         type: text
       - name: coming_soon_heading
         label: Coming soon sign · heading

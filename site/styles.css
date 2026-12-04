@@ -224,6 +224,8 @@ h2 { font-size: 40px; letter-spacing: 0; line-height: 1.05; }
   gap: 18px;
 }
 .typed { font-family: var(--typed); font-size: 20px; line-height: 1.7; }
+/* the letter's last paragraph is the small sign-off under the names */
+.sheet p:last-child:not(:first-child) { font-size: 16px; color: var(--graphite); margin-top: -12px; }
 
 .why { border-top: 3px solid var(--ribbon-black); padding-top: 32px; }
 .why-text { flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
